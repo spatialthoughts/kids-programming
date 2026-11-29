@@ -1,0 +1,372 @@
+/* ============================================================
+   GUESS THE FRUIT - style.css
+   This file controls how everything LOOKS:
+   colors, sizes, and where things sit on the screen.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   COLORS
+   Change these to re-color the whole game at once!
+   ------------------------------------------------------------ */
+:root {
+  --background: #fff3d6;     /* page color */
+  --ink: #4a2c17;            /* text and outline color */
+  --button: #ff7043;         /* main button color */
+  --button-dark: #d84315;    /* button shadow */
+  --board-back: #fffde7;     /* color behind the fruit */
+  --player-color: #1e88e5;   /* changed by game.js for each turn */
+  --wrong: #e53935;          /* wrong guess color */
+}
+
+
+/* ------------------------------------------------------------
+   PAGE
+   ------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  font-family: 'Nunito', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+  text-align: center;
+}
+
+h1 {
+  font-size: 44px;
+  font-weight: 900;
+  margin: 12px 0;
+  color: var(--button-dark);
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+p {
+  font-size: 18px;
+}
+
+
+/* ------------------------------------------------------------
+   SCREENS
+   Only one screen shows at a time. The "hidden" class hides one.
+   ------------------------------------------------------------ */
+.screen {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.rules {
+  max-width: 460px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+
+
+/* ------------------------------------------------------------
+   NAME BOXES on the start screen
+   ------------------------------------------------------------ */
+.name-label {
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 12px auto;
+}
+
+.name-label input {
+  display: block;
+  margin: 6px auto 0;
+  width: 220px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 20px;
+  text-align: center;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+
+
+/* ------------------------------------------------------------
+   BUTTONS
+   ------------------------------------------------------------ */
+.big-button {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  color: white;
+  background: var(--button);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 12px 32px;
+  margin: 12px 6px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--button-dark);
+}
+
+/* Push the button down a little when you press it */
+.big-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--button-dark);
+}
+
+.big-button.grey {
+  background: #90a4ae;
+  box-shadow: 0 5px 0 #546e7a;
+}
+
+.big-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.small-button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 18px;
+  margin: 14px 0;
+  cursor: pointer;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+/* ------------------------------------------------------------
+   FRUIT LIST
+   Used for choosing a fruit AND for the guess popup.
+   ------------------------------------------------------------ */
+.fruit-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 520px;
+  margin: 12px auto;
+}
+
+/* Use 3 columns on small phone screens */
+@media (max-width: 420px) {
+  .fruit-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fruit-button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.fruit-button:hover {
+  background: #fff8e1;
+  transform: scale(1.05);
+}
+
+.fruit-button svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A fruit you already guessed wrong gets crossed out */
+.fruit-button.wrong {
+  opacity: 0.35;
+  text-decoration: line-through;
+  text-decoration-color: var(--wrong);
+  text-decoration-thickness: 3px;
+  cursor: default;
+  transform: none;
+}
+
+
+/* ------------------------------------------------------------
+   SCOREBOARD: one card for each player
+   ------------------------------------------------------------ */
+#scoreboard {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.player-card {
+  flex: 1;
+  max-width: 220px;
+  background: white;
+  border: 3px solid #cfd8dc;
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: 15px;
+}
+
+.player-card b {
+  font-size: 18px;
+}
+
+/* The player whose turn it is gets a colored border */
+.player-card.active {
+  border-color: var(--player-color);
+  box-shadow: 0 0 0 3px var(--player-color);
+}
+
+#turn-title {
+  color: var(--player-color);
+}
+
+
+/* ------------------------------------------------------------
+   THE BOARD
+   The fruit picture is at the back. The 25 squares sit on top.
+   ------------------------------------------------------------ */
+#board {
+  position: relative;
+  width: min(92vw, 420px);
+  height: min(92vw, 420px);
+  margin: 10px auto;
+  background: var(--board-back);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+#board-fruit svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A 5 x 5 grid of squares that covers the fruit */
+#tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+}
+
+.tile {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.85);
+  background: var(--player-color);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Every other square is a bit darker, like a checkerboard */
+.tile.dark {
+  filter: brightness(0.85);
+}
+
+.tile:hover {
+  filter: brightness(1.15);
+}
+
+/* A square that is spinning away */
+.tile.popping {
+  animation: pop-away 0.5s ease-in forwards;
+  pointer-events: none;
+}
+
+/* A square that is already gone */
+.tile.gone {
+  visibility: hidden;
+}
+
+@keyframes pop-away {
+  0%   { transform: scale(1) rotate(0deg);   opacity: 1; }
+  30%  { transform: scale(1.2) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+#message {
+  min-height: 52px;
+  font-weight: 700;
+}
+
+
+/* ------------------------------------------------------------
+   GUESS POPUP: a white box floating over a dark background
+   ------------------------------------------------------------ */
+#guess-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.popup-box {
+  background: var(--background);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 16px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+
+/* ------------------------------------------------------------
+   WINNER SCREEN
+   ------------------------------------------------------------ */
+#win-fruits {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.win-card {
+  width: 180px;
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px;
+  font-weight: 700;
+}
+
+.win-card svg {
+  width: 100%;
+  height: auto;
+}
+
+/* The winning fruit bounces! */
+.win-card.winner svg {
+  animation: bounce 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-12px); }
+}
