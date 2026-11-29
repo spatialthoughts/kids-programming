@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Fruit</title>
+
+  <!-- A fun, round font from Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+
+  <!-- Our own colors and layout -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 1: START                                               -->
+  <!-- The title, the rules, and boxes to type the players' names.   -->
+  <!-- ============================================================ -->
+  <div id="screen-start" class="screen">
+    <h1>Guess the Fruit</h1>
+    <p class="rules">
+      Each player secretly picks a fruit for the other player.
+      Then take turns tapping one square to peek at your mystery fruit.
+      Think you know it? Press <b>Guess</b>!
+      The first player to guess right wins.
+    </p>
+
+    <label class="name-label">
+      Player 1 name
+      <input id="name-1" type="text" value="Player 1" maxlength="12">
+    </label>
+    <label class="name-label">
+      Player 2 name
+      <input id="name-2" type="text" value="Player 2" maxlength="12">
+    </label>
+
+    <button id="start-button" class="big-button">Start</button>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 2: CHOOSE A FRUIT                                      -->
+  <!-- One player picks the secret fruit for the other player.       -->
+  <!-- ============================================================ -->
+  <div id="screen-choose" class="screen hidden">
+    <h2 id="choose-title">Can you choose the fruit?</h2>
+    <p id="choose-hint"></p>
+
+    <!-- The fruit buttons are added here by game.js -->
+    <div id="fruit-choices" class="fruit-list"></div>
+
+    <button id="random-button" class="small-button">Surprise me (pick a random fruit)</button>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 3: PASS THE DEVICE                                     -->
+  <!-- A "cover" screen so nobody sees the secret fruit.             -->
+  <!-- ============================================================ -->
+  <div id="screen-pass" class="screen hidden">
+    <h2 id="pass-title"></h2>
+    <p id="pass-text"></p>
+    <button id="pass-button" class="big-button">Ready</button>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 4: THE GAME                                            -->
+  <!-- The 5 x 5 board, the score cards, and the Guess button.       -->
+  <!-- ============================================================ -->
+  <div id="screen-game" class="screen hidden">
+
+    <!-- Two little cards showing each player -->
+    <div id="scoreboard">
+      <div id="card-0" class="player-card"></div>
+      <div id="card-1" class="player-card"></div>
+    </div>
+
+    <h2 id="turn-title"></h2>
+
+    <!-- The board: the fruit picture sits underneath the squares -->
+    <div id="board">
+      <div id="board-fruit"></div>
+      <div id="tiles"></div>
+    </div>
+
+    <p id="message"></p>
+
+    <div class="button-row">
+      <button id="guess-button" class="big-button">Guess</button>
+      <button id="end-turn-button" class="big-button grey">End Turn</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN 5: WINNER                                              -->
+  <!-- ============================================================ -->
+  <div id="screen-win" class="screen hidden">
+    <h1 id="win-title"></h1>
+    <p id="win-text"></p>
+
+    <!-- Both secret fruits are shown here by game.js -->
+    <div id="win-fruits"></div>
+
+    <button id="again-button" class="big-button">Play Again</button>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- GUESS POPUP                                                   -->
+  <!-- Shows all the fruits so you can tap the one you think it is.  -->
+  <!-- ============================================================ -->
+  <div id="guess-popup" class="hidden">
+    <div class="popup-box">
+      <h2>Which fruit is it?</h2>
+
+      <!-- The fruit buttons are added here by game.js -->
+      <div id="guess-options" class="fruit-list"></div>
+
+      <button id="cancel-button" class="small-button">Cancel</button>
+    </div>
+  </div>
+
+
+  <!-- Our code goes last. fruits.js must come before game.js -->
+  <!-- because the game uses the fruit list.                    -->
+  <script src="fruits.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
